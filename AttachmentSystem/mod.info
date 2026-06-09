@@ -1,0 +1,5 @@
+name=Attachment System
+poster=poster.png
+id=AttachmentSystem
+description=Quiet item quality layer for meaningful gear only. Stackables and junk are excluded by default.
+version=0.2.0

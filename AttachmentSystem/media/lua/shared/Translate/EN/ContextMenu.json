@@ -1,0 +1,17 @@
+{
+  "ContextMenu_AS_Submenu": "Attachment System",
+  "ContextMenu_AS_AppraiseItem": "Appraise Item",
+  "ContextMenu_AS_WorkbenchAppraise": "Workbench Appraisal",
+  "ContextMenu_AS_RepairReveal": "Check After Repair",
+  "ContextMenu_AS_DebugPrintData": "AS: Print Data",
+  "ContextMenu_AS_DebugRevealAll": "AS: Reveal All",
+  "ContextMenu_AS_DebugRerollItem": "AS: Reroll Item",
+  "ContextMenu_AS_DebugClearData": "AS: Clear Item Data",
+  "ContextMenu_AS_DebugForceRare": "AS: Force Rare",
+  "ContextMenu_AS_DebugForceHiddenFlaw": "AS: Force Hidden Flaw",
+  "ContextMenu_AS_DebugForceHiddenStrength": "AS: Force Hidden Strength",
+  "ContextMenu_AS_DebugExportRegistry": "AS: Export Item Registry",
+  "ContextMenu_AS_DebugPrintLootStats": "AS: Print Loot Stats",
+  "ContextMenu_AS_DebugValidateLocalization": "AS: Validate Localization",
+  "ContextMenu_AS_DebugRunAudit": "AS: Run Full Audit"
+}

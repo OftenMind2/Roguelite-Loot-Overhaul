@@ -1,0 +1,253 @@
+VERSION = 1,
+
+option AttachmentSystem.EnableAttachmentSystem
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_EnableAttachmentSystem,
+}
+
+option AttachmentSystem.EnableRarity
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_EnableRarity,
+}
+
+option AttachmentSystem.EnableHiddenFlaws
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_EnableHiddenFlaws,
+}
+
+option AttachmentSystem.EnableHiddenStrengths
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_EnableHiddenStrengths,
+}
+
+option AttachmentSystem.EnablePassiveReveal
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_EnablePassiveReveal,
+}
+
+option AttachmentSystem.ManualAppraisalMode
+{
+    type = enum,
+    numValues = 3,
+    default = 2,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_ManualAppraisalMode,
+}
+
+option AttachmentSystem.GeneratedNamesMode
+{
+    type = enum,
+    numValues = 3,
+    default = 1,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_GeneratedNamesMode,
+}
+
+option AttachmentSystem.EnableAdaptation
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_EnableAdaptation,
+}
+
+option AttachmentSystem.EnableNicknames
+{
+    type = boolean,
+    default = false,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_EnableNicknames,
+}
+
+option AttachmentSystem.TooltipDetail
+{
+    type = enum,
+    numValues = 3,
+    default = 1,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_TooltipDetail,
+}
+
+option AttachmentSystem.ShowTagDescriptions
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_ShowTagDescriptions,
+}
+
+option AttachmentSystem.ShowStatNumbers
+{
+    type = enum,
+    numValues = 4,
+    default = 2,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_ShowStatNumbers,
+}
+
+option AttachmentSystem.ShowDebugInfo
+{
+    type = boolean,
+    default = false,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_ShowDebugInfo,
+}
+
+option AttachmentSystem.AffectWeapons
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectWeapons,
+}
+
+option AttachmentSystem.AffectFirearms
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectFirearms,
+}
+
+option AttachmentSystem.AffectClothing
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectClothing,
+}
+
+option AttachmentSystem.AffectBags
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectBags,
+}
+
+option AttachmentSystem.AffectTools
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectTools,
+}
+
+option AttachmentSystem.AffectLights
+{
+    type = boolean,
+    default = true,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectLights,
+}
+
+option AttachmentSystem.AffectMedical
+{
+    type = boolean,
+    default = false,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectMedical,
+}
+
+option AttachmentSystem.AffectAmmo
+{
+    type = boolean,
+    default = false,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectAmmo,
+}
+
+option AttachmentSystem.AffectFood
+{
+    type = boolean,
+    default = false,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectFood,
+}
+
+option AttachmentSystem.AffectGeneric
+{
+    type = boolean,
+    default = false,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AffectGeneric,
+}
+
+option AttachmentSystem.RarityMultiplier
+{
+    type = double,
+    min = 0.25,
+    max = 3.0,
+    default = 1.0,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_RarityMultiplier,
+}
+
+option AttachmentSystem.RareChanceMultiplier
+{
+    type = double,
+    min = 0.25,
+    max = 5.0,
+    default = 1.0,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_RareChanceMultiplier,
+}
+
+option AttachmentSystem.BadTagFrequency
+{
+    type = enum,
+    numValues = 3,
+    default = 2,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_BadTagFrequency,
+}
+
+option AttachmentSystem.HiddenPropertyFrequency
+{
+    type = enum,
+    numValues = 3,
+    default = 2,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_HiddenPropertyFrequency,
+}
+
+option AttachmentSystem.AdaptationSpeed
+{
+    type = enum,
+    numValues = 3,
+    default = 2,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_AdaptationSpeed,
+}
+
+option AttachmentSystem.PassiveRevealSpeed
+{
+    type = enum,
+    numValues = 3,
+    default = 2,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_PassiveRevealSpeed,
+}
+
+option AttachmentSystem.Debug
+{
+    type = boolean,
+    default = false,
+    page = AttachmentSystem,
+    translation = Sandbox_AS_Debug,
+}
