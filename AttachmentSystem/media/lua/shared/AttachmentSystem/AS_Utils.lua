@@ -126,6 +126,14 @@ function Utils.makeId(item)
 end
 
 function Utils.getSandboxOption(name)
+    if AttachmentSystem.ModOptions and AttachmentSystem.ModOptions.settings then
+        local value = AttachmentSystem.ModOptions.settings:getValue(name)
+        if value ~= nil then
+            if value == "True" or value == true then return true end
+            if value == "False" or value == false then return false end
+            return value
+        end
+    end
     local defaults = Config.SandboxDefaults
     local fallback = defaults and defaults[name]
     if SandboxVars and SandboxVars.AttachmentSystem and SandboxVars.AttachmentSystem[name] ~= nil then

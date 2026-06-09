@@ -1,0 +1,71 @@
+{
+  "tags": {
+    "Weightless": {
+      "display": "Weightless",
+      "kind": "good",
+      "categories": ["container_bag", "weapon_melee", "weapon_firearm", "clothing_outer"],
+      "stats": {
+        "weightMult": 0.50,
+        "conditionLossMult": 0.90
+      },
+      "note": "Extremely light and easy to carry."
+    },
+    "Indestructible": {
+      "display": "Indestructible",
+      "kind": "good",
+      "categories": ["weapon_melee", "weapon_firearm", "clothing_outer"],
+      "stats": {
+        "conditionLossMult": 0.01
+      },
+      "note": "Almost completely immune to wear and tear."
+    }
+  },
+  "makers": {
+    "TitanCorp": {
+      "display": "Titan Corp",
+      "weight": 8,
+      "stats": {
+        "conditionLossMult": 0.85,
+        "weightMult": 1.05
+      },
+      "tags": ["Rugged", "Heavy"]
+    }
+  },
+  "lines": {
+    "Aegis": {
+      "display": "Aegis Defender",
+      "categories": ["clothing_outer", "clothing_inner"],
+      "weight": 10
+    }
+  },
+  "nicknames": {
+    "Widowmaker": {
+      "display": "Widowmaker",
+      "categories": ["weapon_melee", "weapon_firearm"],
+      "weight": 5
+    }
+  },
+  "specialProfiles": {
+    "Base.Axe": {
+      "maker": "TitanCorp",
+      "line": "Aegis",
+      "tags": ["Indestructible", "Reliable"]
+    }
+  },
+  "profileOverrides": {
+    "Base.Screwdriver": {
+      "category": "tool",
+      "specialProfile": {
+        "maker": "TitanCorp",
+        "tags": ["Lightweight"]
+      }
+    }
+  },
+  "whitelist": [
+    "Base.Nails",
+    "Base.Hammer"
+  ],
+  "blacklist": [
+    "Base.Key1"
+  ]
+}

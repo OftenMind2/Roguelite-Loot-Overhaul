@@ -1,0 +1,5 @@
+-- =============================================================================
+-- AttachmentSystem Timed Actions Hooks (Redirected)
+-- NOTE: Moved to client folder to prevent server load crash.
+-- Client timed actions are only loaded/bound on the client.
+-- =============================================================================

@@ -101,15 +101,15 @@ function Identity.buildName(data, item)
     if baseName == nil or baseName == "" then
         baseName = Utils.safeCall(item, "getDisplayName") or Utils.safeCall(item, "getName") or Utils.safeCall(item, "getType") or "Item"
     end
-    local maker = displayFromTable(Config.Makers, data.maker)
-    local line = displayFromTable(Config.Lines, data.line)
+    local maker = Identity.displayMaker(data)
+    local line = Identity.displayLine(data)
     local rarity = data.displayRarity or data.rarity or "Common"
     if AttachmentSystem.Loc and AttachmentSystem.Loc.rarityName then
         rarity = AttachmentSystem.Loc.rarityName(rarity)
     end
     local name = tostring(rarity) .. " " .. tostring(maker) .. " \"" .. tostring(line) .. "\" " .. tostring(baseName)
     if data.nickname ~= nil then
-        name = name .. " - " .. displayFromTable(Config.Nicknames, data.nickname)
+        name = name .. " - " .. Identity.displayNickname(data)
     end
     return name
 end
@@ -152,13 +152,25 @@ function Identity.updateLifecycle(data)
 end
 
 function Identity.displayMaker(data)
-    return displayFromTable(Config.Makers, data and data.maker)
+    if data == nil or data.maker == nil then return "" end
+    if AttachmentSystem.Loc and AttachmentSystem.Loc.makerName then
+        return AttachmentSystem.Loc.makerName(data.maker)
+    end
+    return displayFromTable(Config.Makers, data.maker)
 end
 
 function Identity.displayLine(data)
-    return displayFromTable(Config.Lines, data and data.line)
+    if data == nil or data.line == nil then return "" end
+    if AttachmentSystem.Loc and AttachmentSystem.Loc.lineName then
+        return AttachmentSystem.Loc.lineName(data.line)
+    end
+    return displayFromTable(Config.Lines, data.line)
 end
 
 function Identity.displayNickname(data)
-    return displayFromTable(Config.Nicknames, data and data.nickname)
+    if data == nil or data.nickname == nil then return "" end
+    if AttachmentSystem.Loc and AttachmentSystem.Loc.nicknameName then
+        return AttachmentSystem.Loc.nicknameName(data.nickname)
+    end
+    return displayFromTable(Config.Nicknames, data.nickname)
 end

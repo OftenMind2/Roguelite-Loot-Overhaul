@@ -6,9 +6,27 @@ AttachmentSystem.Scan = AttachmentSystem.Scan or {}
 local Scan = AttachmentSystem.Scan
 local Utils = AttachmentSystem.Utils
 
+local scanCache = setmetatable({}, { __mode = "k" })
+
 function Scan.item(item, context)
     if item == nil or item.getModData == nil then return nil end
-    return AttachmentSystem.Generator.initialize(item, context or "scan")
+    
+    local cached = scanCache[item]
+    local data = AttachmentSystem.ModData.get(item)
+    if cached and data and data.initialized == true and data.effectsApplied == true then
+        if cached.adaptation == data.adaptation and cached.knowledge == data.knowledge then
+            return data
+        end
+    end
+
+    data = AttachmentSystem.Generator.initialize(item, context or "scan")
+    if data then
+        scanCache[item] = {
+            adaptation = data.adaptation,
+            knowledge = data.knowledge
+        }
+    end
+    return data
 end
 
 function Scan.itemList(items, context)

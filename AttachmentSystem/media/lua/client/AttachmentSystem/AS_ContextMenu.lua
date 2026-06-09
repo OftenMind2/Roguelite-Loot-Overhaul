@@ -3,6 +3,7 @@ require "AttachmentSystem/AS_Debug"
 require "AttachmentSystem/AS_Localization"
 require "AttachmentSystem/AS_Appraisal"
 require "AttachmentSystem/AS_SafeMode"
+require "AttachmentSystem/AS_DebugUI"
 
 AttachmentSystem = AttachmentSystem or {}
 AttachmentSystem.ContextMenu = AttachmentSystem.ContextMenu or {}
@@ -48,9 +49,14 @@ local function playerByIndex(playerIndex)
     return nil
 end
 
-local function addDebugOptions(context, item)
+local function addDebugOptions(context, item, playerObj)
     if Utils.getSandboxOption("Debug") ~= true then return end
     if SafeMode.isEnabled("DebugActions") == false then return end
+    context:addOption("AS: Open Debug UI Panel", item, function(target)
+        local ui = ISAttachmentSystemDebugUI:new(100, 100, 420, 500, playerObj or getPlayer(), target)
+        ui:initialise()
+        ui:addToUIManager()
+    end)
     context:addOption(Loc.getOrFallback("ContextMenu_AS_DebugPrintData", "AS: Print Data"), item, function(target) AttachmentSystem.Debug.printItem(target) end)
     context:addOption(Loc.getOrFallback("ContextMenu_AS_DebugRevealAll", "AS: Reveal All"), item, function(target) AttachmentSystem.Debug.revealAll(target) end)
     context:addOption(Loc.getOrFallback("ContextMenu_AS_DebugRerollItem", "AS: Reroll Item"), item, function(target) AttachmentSystem.Debug.reroll(target) end)
@@ -98,7 +104,7 @@ function ContextMenu.onFill(playerIndex, context, items)
             AttachmentSystem.Appraisal.repairReveal(playerObj, target)
         end)
     end
-    addDebugOptions(subMenu, item)
+    addDebugOptions(subMenu, item, playerObj)
 end
 
 if Events and Events.OnFillInventoryObjectContextMenu then

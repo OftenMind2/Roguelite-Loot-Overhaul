@@ -84,6 +84,9 @@ function Appraisal.revealHidden(data, preferStrength)
 end
 
 function Appraisal.appraise(player, item, mode)
+    if isClient() then
+        return AttachmentSystem.Network.sendAppraiseItem(player, item, mode)
+    end
     local data = AttachmentSystem.Generator.initialize(item, mode or "appraisal")
     if data == nil then return false end
     if mode == "Workbench" and playerHasAppraisalTool(player) ~= true then
@@ -117,10 +120,14 @@ function Appraisal.appraise(player, item, mode)
     end
 
     Identity.updateLifecycle(data)
+    AttachmentSystem.Effects.rebuildEffects(item)
     return true
 end
 
 function Appraisal.repairReveal(player, item)
+    if isClient() then
+        return AttachmentSystem.Network.sendRepairReveal(player, item)
+    end
     local data = AttachmentSystem.Generator.initialize(item, "repair-reveal")
     if data == nil then return false end
     data.usage = data.usage or {}
@@ -139,6 +146,7 @@ function Appraisal.repairReveal(player, item)
     data.knowledge = Config.Knowledge.Inspected
     Identity.updateLifecycle(data)
     AttachmentSystem.Generator.rebuildStats(data)
+    AttachmentSystem.Effects.rebuildEffects(item)
     say(player, data.inspectedNote)
     return true
 end

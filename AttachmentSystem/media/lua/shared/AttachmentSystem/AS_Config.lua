@@ -802,3 +802,6 @@ Config.TagSchemaFields = {
     descriptionKey = true,
     playerFacingStats = true,
 }
+
+require "AttachmentSystem/AS_API"
+

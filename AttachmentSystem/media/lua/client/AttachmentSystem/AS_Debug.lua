@@ -42,11 +42,16 @@ function Debug.revealAll(item)
     data.inspectedNote = "Debug revealed all hidden tags."
     Identity.updateLifecycle(data)
     AttachmentSystem.Generator.rebuildStats(data)
+    AttachmentSystem.Effects.rebuildEffects(item)
     Debug.printItem(item)
 end
 
 function Debug.reroll(item)
     if item == nil then return end
+    local data = AttachmentSystem.ModData.get(item)
+    if data then
+        AttachmentSystem.Effects.restoreOriginals(item, data)
+    end
     local md = Utils.safeCall(item, "getModData")
     if type(md) ~= "table" then return end
     md.AttachmentSystem = nil
@@ -57,9 +62,8 @@ end
 function Debug.clearData(item)
     if item == nil then return end
     local data = AttachmentSystem.ModData.get(item)
-    if data and data.original and data.original.name and item.setName then
-        pcall(item.setName, item, data.original.name)
-        if item.setCustomName then pcall(item.setCustomName, item, false) end
+    if data then
+        AttachmentSystem.Effects.restoreOriginals(item, data)
     end
     AttachmentSystem.ModData.clear(item)
     if print then print("[AttachmentSystem] AS: Clear Item Data") end
@@ -78,6 +82,7 @@ function Debug.forceRare(item)
     data.potentialQuality = data.potentialQuality or "Rare"
     Identity.initialize(data, item)
     AttachmentSystem.Generator.rebuildStats(data)
+    AttachmentSystem.Effects.rebuildEffects(item)
     Debug.printItem(item)
 end
 
@@ -87,6 +92,7 @@ function Debug.forceHiddenFlaw(item)
     Tags.addHiddenRandom(data.hiddenFlaws, data.category, 1, data.capabilities)
     data.hiddenTags = data.hiddenTags or {}
     for _, tag in ipairs(data.hiddenFlaws or {}) do Utils.addUnique(data.hiddenTags, tag) end
+    AttachmentSystem.Effects.rebuildEffects(item)
     Debug.printItem(item)
 end
 
@@ -96,6 +102,7 @@ function Debug.forceHiddenStrength(item)
     Tags.addHiddenStrengthRandom(data.hiddenStrengths, data.category, 1, data.capabilities)
     data.hiddenTags = data.hiddenTags or {}
     for _, tag in ipairs(data.hiddenStrengths or {}) do Utils.addUnique(data.hiddenTags, tag) end
+    AttachmentSystem.Effects.rebuildEffects(item)
     Debug.printItem(item)
 end
 

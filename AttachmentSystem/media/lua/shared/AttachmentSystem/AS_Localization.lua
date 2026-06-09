@@ -40,6 +40,7 @@ local fallbackEN = {
     ContextMenu_AS_DebugValidateLocalization = "AS: Validate Localization",
     ContextMenu_AS_DebugRunAudit = "AS: Run Full Audit",
     IGUI_AS_None = "None",
+    IGUI_AS_Repair_MaterialSaved = "Repaired with precision! Material conserved.",
 }
 
 local fallbackRU = {
@@ -79,6 +80,7 @@ local fallbackRU = {
     ContextMenu_AS_DebugValidateLocalization = "AS: Validate Localization",
     ContextMenu_AS_DebugRunAudit = "AS: Run Full Audit",
     IGUI_AS_None = "Нет",
+    IGUI_AS_Repair_MaterialSaved = "Отремонтировано с высокой точностью! Материал сохранен.",
 
     IGUI_AS_Rarity_Worn = "Изношенный",
     IGUI_AS_Rarity_Common = "Обычный",
@@ -242,6 +244,63 @@ local function dynamicFallback(key)
         if isRussian() then return fallbackRU[key] or originId end
         return AttachmentSystem.Config.Origins[originId].display or originId
     end
+
+    local makerId = string.match(tostring(key), "^IGUI_AS_Maker_(.+)$")
+    if makerId and AttachmentSystem.Config.Makers and AttachmentSystem.Config.Makers[makerId] then
+        if isRussian() then
+            local makersRU = {
+                BluegrassOutdoor = "Bluegrass Outdoor",
+                WestPointSurplus = "West Point Surplus",
+                MuldraughToolworks = "Muldraugh Toolworks",
+                RiversideOutfitters = "Riverside Outfitters",
+                RosewoodDomestic = "Rosewood Domestic",
+                BlackridgeIndustrial = "Blackridge Industrial",
+                HarlanSons = "Harlan & Sons",
+                RedLanternElectronics = "Red Lantern Electronics",
+                AshfordSalvage = "Ashford Salvage",
+                KnoxCountySupply = "Knox County Supply"
+            }
+            return makersRU[makerId] or AttachmentSystem.Config.Makers[makerId].display or makerId
+        end
+        return AttachmentSystem.Config.Makers[makerId].display or makerId
+    end
+
+    local lineId = string.match(tostring(key), "^IGUI_AS_Line_(.+)$")
+    if lineId and AttachmentSystem.Config.Lines and AttachmentSystem.Config.Lines[lineId] then
+        if isRussian() then
+            local linesRU = {
+                RidgeRunner = "Ridge Runner",
+                LongHaul = "Long Haul",
+                IronSole = "Iron Sole",
+                Workline = "Workline",
+                Floodbeam = "Floodbeam",
+                Summerweight = "Summerweight",
+                OldSteel = "Old Steel",
+                CountyPack = "County Pack",
+                Stormlamp = "Stormlamp",
+                FieldEdge = "Field Edge"
+            }
+            return linesRU[lineId] or AttachmentSystem.Config.Lines[lineId].display or lineId
+        end
+        return AttachmentSystem.Config.Lines[lineId].display or lineId
+    end
+
+    local nicknameId = string.match(tostring(key), "^IGUI_AS_Nickname_(.+)$")
+    if nicknameId and AttachmentSystem.Config.Nicknames and AttachmentSystem.Config.Nicknames[nicknameId] then
+        if isRussian() then
+            local nicknamesRU = {
+                LongHaul = "Long Haul",
+                OldReliable = "Старый вояка",
+                RainKeeper = "Хранитель дождя",
+                SecondSkin = "Вторая кожа",
+                QuietStep = "Бесшумный шаг",
+                Workhorse = "Рабочая лошадка"
+            }
+            return nicknamesRU[nicknameId] or AttachmentSystem.Config.Nicknames[nicknameId].display or nicknameId
+        end
+        return AttachmentSystem.Config.Nicknames[nicknameId].display or nicknameId
+    end
+
     local simpleId = string.match(tostring(key), "^IGUI_AS_Rarity_(.+)$")
         or string.match(tostring(key), "^IGUI_AS_Knowledge_(.+)$")
         or string.match(tostring(key), "^IGUI_AS_Adaptation_(.+)$")

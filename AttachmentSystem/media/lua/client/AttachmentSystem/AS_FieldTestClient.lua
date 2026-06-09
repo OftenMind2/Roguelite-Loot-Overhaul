@@ -14,7 +14,7 @@ local Appraisal = AttachmentSystem.Appraisal
 local Identity = AttachmentSystem.Identity
 local SafeMode = AttachmentSystem.SafeMode
 
-local function passiveReveal(data, context)
+local function passiveReveal(data, context, item)
     if Utils.getSandboxOption("EnablePassiveReveal") == false then return end
     local speed = Utils.getSandboxOption("PassiveRevealSpeed")
     local mult = speed == "Fast" and 1.5 or (speed == "Slow" and 0.5 or 1.0)
@@ -25,22 +25,34 @@ local function passiveReveal(data, context)
     local rain = tonumber(usage.rainExposure) or 0
     local overload = tonumber(usage.overloadEvents) or 0
 
+    local changed = false
     if data.knowledge == Config.Knowledge.Unknown and (uses >= 3 or hours >= 2) then
         data.knowledge = Config.Knowledge.LookedOver
+        changed = true
     end
     if data.knowledge == Config.Knowledge.LookedOver and (uses >= 10 or hours >= 6 or repairs > 0 or rain >= 3 or overload >= 1) then
         data.knowledge = Config.Knowledge.FieldTested
         data.fieldTestNote = "Field use revealed basic behavior."
         Appraisal.revealHidden(data, repairs > 0 or rain >= 3)
+        changed = true
     end
     if data.knowledge == Config.Knowledge.FieldTested and (uses >= 35 or hours >= 24) then
         data.knowledge = Config.Knowledge.Proven
         data.fieldTestNote = "Repeated use has proven it."
         Utils.addUnique(data.visibleTags, "Proven")
         Appraisal.revealHidden(data, true)
-        AttachmentSystem.Generator.rebuildStats(data)
+        changed = true
     end
-    Identity.updateLifecycle(data)
+
+    if changed then
+        AttachmentSystem.Generator.rebuildStats(data)
+        Identity.updateLifecycle(data)
+        if item then
+            AttachmentSystem.Effects.rebuildEffects(item)
+        end
+    else
+        Identity.updateLifecycle(data)
+    end
 end
 
 local function markFieldUse(item, usageKey, amount)
@@ -51,7 +63,7 @@ local function markFieldUse(item, usageKey, amount)
     data.usage[usageKey] = (tonumber(data.usage[usageKey]) or 0) + (amount or 1)
 
     local uses = (tonumber(data.usage.uses) or 0) + (tonumber(data.usage.hits) or 0)
-    passiveReveal(data, usageKey)
+    passiveReveal(data, usageKey, item)
 end
 
 local function adaptationMultiplier(data)
@@ -62,7 +74,7 @@ local function adaptationMultiplier(data)
     return base
 end
 
-local function updateAdaptation(data)
+local function updateAdaptation(data, item)
     if Utils.getSandboxOption("EnableAdaptation") == false then return end
     local mult = adaptationMultiplier(data)
     local hours = (tonumber(data.usage and data.usage.hoursWorn) or 0) * mult
@@ -79,24 +91,18 @@ local function updateAdaptation(data)
 
     if data.adaptation == target then return end
 
-    AttachmentSystem.Generator.rebuildStats(data)
     data.adaptation = target
 
     if target == Config.Adaptation.Trusted then
-        data.stats.equipTimeMult = (tonumber(data.stats.equipTimeMult) or 1.0) * 0.94
-        data.stats.useTimeMult = (tonumber(data.stats.useTimeMult) or 1.0) * 0.95
-        data.stats.fatigueGainMult = (tonumber(data.stats.fatigueGainMult) or 1.0) * 0.94
-        data.stats.reliabilityAdd = (tonumber(data.stats.reliabilityAdd) or 0) + 5
         Utils.addUnique(data.visibleTags, "Adapted")
-    elseif target == Config.Adaptation.Familiar then
-        data.stats.equipTimeMult = (tonumber(data.stats.equipTimeMult) or 1.0) * 0.96
-        data.stats.useTimeMult = (tonumber(data.stats.useTimeMult) or 1.0) * 0.97
-        data.stats.fatigueGainMult = (tonumber(data.stats.fatigueGainMult) or 1.0) * 0.96
-    elseif target == Config.Adaptation.GettingUsed then
-        data.stats.equipTimeMult = (tonumber(data.stats.equipTimeMult) or 1.0) * 0.98
-        data.stats.fatigueGainMult = (tonumber(data.stats.fatigueGainMult) or 1.0) * 0.98
     end
+
+    AttachmentSystem.Generator.rebuildStats(data)
     Identity.updateLifecycle(data)
+
+    if item then
+        AttachmentSystem.Effects.rebuildEffects(item)
+    end
 end
 
 function FieldTest.markUse(item)
@@ -135,8 +141,8 @@ function FieldTest.onEveryOneMinute()
                         if capacity > 0 and weight > capacity and data.category == "container_bag" then
                             data.usage.overloadEvents = (tonumber(data.usage.overloadEvents) or 0) + 1
                         end
-                        updateAdaptation(data)
-                        passiveReveal(data, "minute")
+                        updateAdaptation(data, item)
+                        passiveReveal(data, "minute", item)
                     end
                 end
             end

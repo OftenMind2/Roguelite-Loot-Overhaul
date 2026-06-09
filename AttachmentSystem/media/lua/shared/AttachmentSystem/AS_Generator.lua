@@ -125,6 +125,22 @@ local function rebuildStats(data)
     for _, tagKey in ipairs(data.revealedTags or {}) do
         Tags.applyStats(data.stats, tagKey)
     end
+
+    -- Apply adaptation modifiers so they persist through scans
+    local adaptation = data.adaptation or "None"
+    if adaptation == "Trusted" then
+        data.stats.equipTimeMult = (tonumber(data.stats.equipTimeMult) or 1.0) * 0.94
+        data.stats.useTimeMult = (tonumber(data.stats.useTimeMult) or 1.0) * 0.95
+        data.stats.fatigueGainMult = (tonumber(data.stats.fatigueGainMult) or 1.0) * 0.94
+        data.stats.reliabilityAdd = (tonumber(data.stats.reliabilityAdd) or 0) + 5
+    elseif adaptation == "Familiar" then
+        data.stats.equipTimeMult = (tonumber(data.stats.equipTimeMult) or 1.0) * 0.96
+        data.stats.useTimeMult = (tonumber(data.stats.useTimeMult) or 1.0) * 0.97
+        data.stats.fatigueGainMult = (tonumber(data.stats.fatigueGainMult) or 1.0) * 0.96
+    elseif adaptation == "GettingUsed" then
+        data.stats.equipTimeMult = (tonumber(data.stats.equipTimeMult) or 1.0) * 0.98
+        data.stats.fatigueGainMult = (tonumber(data.stats.fatigueGainMult) or 1.0) * 0.98
+    end
 end
 
 local function restoreNameIfNeeded(item, data)
